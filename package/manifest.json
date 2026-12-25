@@ -1,0 +1,9 @@
+{
+	"name": "LateJoinFix",
+	"version_number": "0.0.1",
+	"website_url": "https://github.com/KOS-Yong/LateJoinFix",
+	"description": "TEST BUILD. Community fix around anormaltwig's LateCompany (deprecated): orbit-only late joining, hard cut on lever pull, chat notices, invisible late-join repair, stats cleanup. Lethal Company V81.",
+	"dependencies": [
+		"BepInEx-BepInExPack-5.4.2100"
+	]
+}

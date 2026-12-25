@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+*.user
+*.suo
+.vs/
+package/BepInEx/
+icon-base.png
+icon_raw.png
+thunderstore/
