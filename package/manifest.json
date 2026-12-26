@@ -1,8 +1,8 @@
 {
   "name": "LateJoinFix",
-  "version_number": "0.0.3",
+  "version_number": "0.0.4",
   "website_url": "https://github.com/KOS-Yong/LateJoinFix",
-  "description": "Orbit-only late joining for Lethal Company V81. Test build: the lobby closes when the host pulls the lever, with chat notices and an invisible-joiner fix.",
+  "description": "Orbit-only late joining for Lethal Company V81: the lobby closes when the host pulls the lever, with chat notices and an invisible-joiner fix. AI generated, reviewed and tested in vanilla multiplayer.",
   "dependencies": [
     "BepInEx-BepInExPack-5.4.2100"
   ]

@@ -1,8 +1,8 @@
 # LateJoinFix
 
-**Test build.** Verified by compiling against V81, not by large-scale multiplayer testing. When reporting an issue, attach `BepInEx\LogOutput.log`; this mod's lines are tagged `[LateJoinFix]`.
-
 A community fix that re-implements orbit-only late joining for Lethal Company V81. It is built around **anormaltwig**'s [LateCompany](https://thunderstore.io/c/lethal-company/p/anormaltwig/LateCompany/) (deprecated), but is not affiliated with, endorsed by, or an official continuation of that project.
+
+**AI generated, reviewed by hand.** The code and the text were produced with AI assistance and then reviewed manually. The mod has been tested in vanilla multiplayer — host hosting, a client joining in orbit, and a join attempt after the lever — and works as described. When reporting an issue, attach `BepInEx\LogOutput.log`; this mod's lines are tagged `[LateJoinFix]`.
 
 ## What it does
 

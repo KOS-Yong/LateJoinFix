@@ -15,7 +15,7 @@ namespace OrbitLateJoinCN
         // GUID 保持不变：配置文件 BepInEx\config\cn.wesley.orbitlatejoin.cfg 继续复用，不会丢你调过的值
         public const string GUID = "cn.wesley.orbitlatejoin";
         public const string Name = "LateJoinFix";
-        public const string Version = "0.0.3";
+        public const string Version = "0.0.4";
     }
 
     [BepInPlugin(PluginInfo.GUID, PluginInfo.Name, PluginInfo.Version)]
