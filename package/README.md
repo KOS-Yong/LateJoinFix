@@ -1,6 +1,6 @@
 # LateJoinFix
 
-**Test build.** Version 0.0.2 is a test release, not a stable one. Every check has only been verified at source level and by compiling against V81 — it has **not** been through large-scale multiplayer testing. Behaviour may break with future game updates or other mods. When reporting an issue, please attach `BepInEx\LogOutput.log`; the lines tagged `[延迟加入修复]` are this mod's records.
+**Test build.** Version 0.0.2 is a test release, not a stable one. Every check has only been verified at source level and by compiling against V81 — it has **not** been through large-scale multiplayer testing. Behaviour may break with future game updates or other mods. When reporting an issue, please attach `BepInEx\LogOutput.log`; the lines tagged `[LateJoinFix]` are this mod's records.
 
 > This is a third-party fix built around **anormaltwig**'s [LateCompany](https://thunderstore.io/c/lethal-company/p/anormaltwig/LateCompany/) (v1.0.18, marked deprecated on Thunderstore). It is not affiliated with, endorsed by, or an official continuation of that project.
 

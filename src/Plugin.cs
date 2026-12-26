@@ -14,7 +14,7 @@ namespace OrbitLateJoinCN
     {
         // GUID 保持不变：配置文件 BepInEx\config\cn.wesley.orbitlatejoin.cfg 继续复用，不会丢你调过的值
         public const string GUID = "cn.wesley.orbitlatejoin";
-        public const string Name = "延迟加入修复";
+        public const string Name = "LateJoinFix";
         public const string Version = "0.0.2";
     }
 
@@ -141,11 +141,12 @@ namespace OrbitLateJoinCN
             }
             catch (Exception e)
             {
-                Log.LogError("补丁安装失败，插件不再生效：" + e);
+                Log.LogError("Harmony patching failed, plugin is inactive: " + e);
                 return;
             }
 
-            Log.LogInfo(PluginInfo.Name + " " + PluginInfo.Version + " 已加载：轨道自动开房 + 拉闸切断 + 聊天框提示 + 晚加入隐身修复。");        }
+            Log.LogInfo(PluginInfo.Name + " " + PluginInfo.Version + " loaded: orbit auto reopen + lever cut + chat notices + late join repair.");
+        }
 
         private void Update()
         {
@@ -162,7 +163,7 @@ namespace OrbitLateJoinCN
             }
             catch (Exception e)
             {
-                if (VerboseLog.Value) Log.LogWarning("轮询异常：" + e.Message);
+                if (VerboseLog.Value) Log.LogWarning("Polling error: " + e.Message);
             }
         }
 
@@ -181,7 +182,7 @@ namespace OrbitLateJoinCN
             // 过场保护：过场里既不开新门，也要把已经开着的门硬关上
             if (CutOnCutscene.Value && IsCutscene(round))
             {
-                if (!Blocked || Joinable) HardCut("过场/结局");
+                if (!Blocked || Joinable) HardCut("cutscene / ending");
                 return;
             }
 
@@ -216,7 +217,7 @@ namespace OrbitLateJoinCN
 
             if (round.firingPlayersCutsceneRunning)
             {
-                why = "结局/被解雇过场";
+                why = "ending / dismissal cutscene";
             }
             else
             {
@@ -225,11 +226,11 @@ namespace OrbitLateJoinCN
 
                 if (lpc != null && !lpc.isPlayerControlled && !lpc.isPlayerDead)
                 {
-                    why = "本机玩家控制被接管";
+                    why = "local player control taken over";
                 }
                 else if (!round.inShipPhase && !round.shipHasLanded && !round.shipIsLeaving)
                 {
-                    why = "下地/返航镜头过渡";
+                    why = "descent / return camera transition";
                 }
             }
 
@@ -238,7 +239,7 @@ namespace OrbitLateJoinCN
             if (_cutsceneWhy != why)
             {
                 _cutsceneWhy = why;
-                if (VerboseLog.Value) Log.LogInfo("过场保护：检测到 " + why + "，暂停接受加入。");
+                if (VerboseLog.Value) Log.LogInfo("Cutscene guard: detected " + why + ", joining paused.");
             }
 
             return true;
@@ -258,7 +259,7 @@ namespace OrbitLateJoinCN
                 _cutsceneSeen = false;
                 _cutsceneWhy = null;
                 _cutsceneResumeAt = Time.unscaledTime + Mathf.Max(0f, CutsceneRecoverDelay.Value);
-                if (VerboseLog.Value) Log.LogInfo("过场保护：过场结束，" + CutsceneRecoverDelay.Value + " 秒后恢复开放判定。");
+                if (VerboseLog.Value) Log.LogInfo("Cutscene guard: cutscene ended, reopening in " + CutsceneRecoverDelay.Value + " s.");
             }
 
             if (_cutsceneResumeAt > 0f)
@@ -298,7 +299,7 @@ namespace OrbitLateJoinCN
             }
             catch (Exception e)
             {
-                Log.LogWarning("设置大厅可加入状态失败：" + e.Message);
+                Log.LogWarning("Failed to set lobby joinable state: " + e.Message);
             }
 
             try
@@ -316,7 +317,7 @@ namespace OrbitLateJoinCN
 
             if (changed && VerboseLog.Value)
             {
-                Log.LogInfo((value ? "开放" : "关闭") + "中途加入（轨道内=" + inOrbit + "）。");
+                Log.LogInfo((value ? "Opened" : "Closed") + " late joining (in orbit = " + inOrbit + ").");
             }
 
             if (!changed) return;
@@ -340,7 +341,7 @@ namespace OrbitLateJoinCN
             }
             catch (Exception e)
             {
-                if (VerboseLog.Value) Log.LogWarning("提示显示失败：" + e.Message);
+                if (VerboseLog.Value) Log.LogWarning("Failed to show notice: " + e.Message);
             }
         }
 
@@ -371,11 +372,11 @@ namespace OrbitLateJoinCN
                         return;
                     }
 
-                    Log.LogWarning("没找到 HUDManager.AddChatMessage，聊天框提示暂时不可用。");
+                    Log.LogWarning("HUDManager.AddChatMessage not found, chat notices are unavailable for now.");
                 }
                 catch (Exception e)
                 {
-                    if (VerboseLog.Value) Log.LogWarning("聊天框写入失败，稍后重试：" + e.Message);
+                    if (VerboseLog.Value) Log.LogWarning("Chat write failed, will retry: " + e.Message);
                 }
             }
 
@@ -441,11 +442,11 @@ namespace OrbitLateJoinCN
                 try
                 {
                     manager.DisconnectClient(id, CutReasonText.Value);
-                    Log.LogInfo("拉闸切断：" + trigger + "，已断开仍在接入的客户端 " + id + "。");
+                    Log.LogInfo("Hard cut (" + trigger + "): dropped client " + id + " that was still joining.");
                 }
                 catch (Exception e)
                 {
-                    Log.LogWarning("断开客户端 " + id + " 失败：" + e.Message);
+                    Log.LogWarning("Failed to disconnect client " + id + ": " + e.Message);
                 }
 
                 RecentApprovals.Remove(id);

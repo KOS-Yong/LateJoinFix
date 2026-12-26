@@ -15,7 +15,7 @@ namespace OrbitLateJoinCN
         private static bool Prefix()
         {
             if (!Plugin.Enabled.Value || !Plugin.AutoReopen.Value) return true;
-            if (Plugin.VerboseLog.Value) Plugin.Log.LogInfo("已拦下 LeaveLobbyAtGameStart，Steam 大厅继续保留。");
+            if (Plugin.VerboseLog.Value) Plugin.Log.LogInfo("Blocked LeaveLobbyAtGameStart, the Steam lobby stays alive.");
             return false;
         }
     }
@@ -40,7 +40,7 @@ namespace OrbitLateJoinCN
                 {
                     response.Approved = false;
                     response.Reason = Plugin.CutReasonText.Value;
-                    Plugin.Log.LogInfo("拉闸期间直接拒绝连接请求，客户端 id=" + request.ClientNetworkId + "。");
+                    Plugin.Log.LogInfo("Rejected a connection during the hard cut, client id=" + request.ClientNetworkId + ".");
                     return;
                 }
 
@@ -50,7 +50,7 @@ namespace OrbitLateJoinCN
 
                 response.Reason = string.Empty;
                 response.Approved = true;
-                Plugin.Log.LogInfo("已放行中途加入的连接，客户端 id=" + request.ClientNetworkId + "。");
+                Plugin.Log.LogInfo("Approved a late joining connection, client id=" + request.ClientNetworkId + ".");
             }
 
             if (!response.Approved) return;
@@ -77,7 +77,7 @@ namespace OrbitLateJoinCN
 
             if (Plugin.CutOnLever.Value && Plugin.OrbitOnly.Value)
             {
-                Plugin.HardCut("拉杆下地");
+                Plugin.HardCut("lever pulled");
                 return;
             }
 
@@ -95,7 +95,7 @@ namespace OrbitLateJoinCN
 
             if (Plugin.CutOnLever.Value && Plugin.OrbitOnly.Value)
             {
-                Plugin.HardCut("飞船离地");
+                Plugin.HardCut("ship leaving");
                 return;
             }
 
@@ -120,7 +120,7 @@ namespace OrbitLateJoinCN
                 Plugin.SetJoinable(true, true);
             }
 
-            if (Plugin.VisibilityFix.Value) VisibilityFix.ScheduleRepair("回到轨道");
+            if (Plugin.VisibilityFix.Value) VisibilityFix.ScheduleRepair("back in orbit");
         }
     }
 
@@ -142,7 +142,7 @@ namespace OrbitLateJoinCN
 
             if (Plugin.Enabled.Value && Plugin.VisibilityFix.Value)
             {
-                VisibilityFix.RepairOne(playerObjectNumber, "有人离开后复位身体");
+                VisibilityFix.RepairOne(playerObjectNumber, "player left, body reset");
             }
         }
     }
@@ -178,7 +178,7 @@ namespace OrbitLateJoinCN
                 Plugin.SetJoinable(false, Plugin.IsInOrbit(round));
             }
 
-            if (Plugin.VisibilityFix.Value) VisibilityFix.ScheduleRepair("有人加入");
+            if (Plugin.VisibilityFix.Value) VisibilityFix.ScheduleRepair("player joined");
         }
     }
 }

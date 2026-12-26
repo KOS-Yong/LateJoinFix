@@ -53,7 +53,7 @@ namespace OrbitLateJoinCN
 
             if (hidden > 0 && Plugin.VerboseLog.Value)
             {
-                Plugin.Log.LogInfo("结算页清理：已隐藏 " + hidden + " 名中途离开的玩家。");
+                Plugin.Log.LogInfo("End game stats cleanup: hid " + hidden + " player(s) who left mid-game.");
             }
         }
     }

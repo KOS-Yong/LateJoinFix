@@ -59,7 +59,7 @@ namespace OrbitLateJoinCN
             {
                 var player = round.allPlayerScripts[i];
                 if (player == null || player == local || player.isPlayerDead) continue;
-                Repair(player, reason + " / 索引 " + i);
+                Repair(player, reason + " / index " + i);
             }
         }
 
@@ -72,7 +72,7 @@ namespace OrbitLateJoinCN
             var player = round.allPlayerScripts[index];
             if (player == null || player.isPlayerDead) return;
 
-            Repair(player, reason + " / 索引 " + index);
+            Repair(player, reason + " / index " + index);
         }
 
         private static void Repair(PlayerControllerB player, string reason)
@@ -119,13 +119,13 @@ namespace OrbitLateJoinCN
             }
             catch (Exception e)
             {
-                Plugin.Log.LogWarning("隐身修复失败（" + reason + "）：" + e.Message);
+                Plugin.Log.LogWarning("Invisible join repair failed (" + reason + "): " + e.Message);
                 return;
             }
 
             if (touched && Plugin.VerboseLog.Value)
             {
-                Plugin.Log.LogInfo("隐身修复已执行：" + reason + "。");
+                Plugin.Log.LogInfo("Invisible join repair applied: " + reason + ".");
             }
         }
     }

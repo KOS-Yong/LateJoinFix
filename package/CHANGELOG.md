@@ -1,6 +1,7 @@
 # 0.0.2
 
 - Config page is now fully English: section names, option names, descriptions and the default notice / chat texts.
+- Log lines and the plugin display name are now English too; log entries are tagged `[LateJoinFix]`.
 - Option names changed, so an existing `cn.wesley.orbitlatejoin.cfg` is regenerated with English names and defaults; delete the old file if you want a clean one.
 - Behaviour is unchanged otherwise.
 

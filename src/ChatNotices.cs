@@ -30,10 +30,10 @@ namespace OrbitLateJoinCN
 
             string text = string.IsNullOrEmpty(reason)
                 ? Plugin.ChatRejectedText.Value
-                : Plugin.ChatRejectedText.Value + "：" + reason;
+                : Plugin.ChatRejectedText.Value + ": " + reason;
 
             Plugin.Chat(text);
-            if (Plugin.VerboseLog.Value) Plugin.Log.LogInfo("本机加入被拒：" + reason);
+            if (Plugin.VerboseLog.Value) Plugin.Log.LogInfo("Local join rejected: " + reason);
         }
     }
 }
