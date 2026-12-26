@@ -1,16 +1,15 @@
 # 0.0.3
 
-- Documentation only, no behaviour change: the store page and changelog are now short summaries instead of long tables and item-by-item lists.
+- Fixed: once the host pulls the lever, joining is closed right away, so a late joiner no longer gets stuck on the atmosphere loading screen.
+- Fixed: players who left are cleared from the end game report, the player list and the avatar rows at the bottom left; a player who dropped and rejoined keeps their name on the report.
+- Fixed: joining stays closed while the ship descends, and the invite entry comes back once the ship is in orbit again.
+- Store page and changelog shortened; no other behaviour change.
 
 # 0.0.2
 
-- The lobby closes the instant the lever is pulled instead of when the descent starts, and joins attempted in that window are rejected, so late joiners no longer hang on the atmosphere loading screen.
-- Leaving players are cleaned up everywhere: the end game report, the in-game player list and the avatar rows at the bottom left. A player who dropped and rejoined keeps their name on the report.
-- Joining is closed while the ship is descending or loading, and the "late joining is available" notice no longer appears there; back in orbit the lobby reopens so the Steam invite entry works again.
-- Text language option (`en` / `cn`), yellow chat notices with a configurable colour, and the repeated vanilla voice-slot log lines are muted by default.
-- Config page, log lines and plugin display name are English; existing configs are regenerated with the new option names.
+- Test build: orbit-only late joining, lobby reopened on return to orbit, hard cut when the lever is pulled.
+- Chat notices, `en` / `cn` text option, invisible late-join repair, cleanup of left players.
 
 # 0.0.1
 
-- First release (test build): orbit-only late joining, lobby reopened on return to orbit, lobby closed and new connections rejected when the lever is pulled or the ship leaves.
-- Chat notices, invisible late-join repair, and automatic close when the lobby is full.
+- First release (test build).
