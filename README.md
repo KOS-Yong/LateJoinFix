@@ -2,7 +2,7 @@
 
 A host-side BepInEx/Harmony plugin that keeps a Lethal Company lobby joinable **only while the ship is in orbit**.
 
-This is a test build (0.0.1). The behaviour is re-implemented around [LateCompany](https://thunderstore.io/c/lethal-company/p/anormaltwig/LateCompany/) by anormaltwig, which is deprecated; no LateCompany code or files are used or redistributed. The plugin icon is the original artwork by anormaltwig with a `FIX` badge added, and remains credited to its author.
+This is a test build (0.0.2). The behaviour is re-implemented around [LateCompany](https://thunderstore.io/c/lethal-company/p/anormaltwig/LateCompany/) by anormaltwig, which is deprecated; no LateCompany code or files are used or redistributed. The plugin icon is the original artwork by anormaltwig with a `FIX` badge added, and remains credited to its author.
 
 The Thunderstore page text lives in [`package/README.md`](package/README.md).
 
