@@ -60,19 +60,19 @@ Uninstall: remove `BepInEx/plugins/LateJoinFix/`. The config file can stay or be
 
 ## Configuration
 
-All options are grouped; the group names are Chinese because they ship with the Chinese display name.
+The whole config page is English, group names included. Groups are ordered 01-09.
 
 | Group | Contents |
 | --- | --- |
-| 01 Master switch | Turns the whole mod on or off |
-| 02 Lobby | Auto reopen in orbit, in-orbit-only joining, state poll interval |
-| 03 Notices | On-screen notices for opened / closed / someone joined |
-| 04 Invisible-join repair | Repair toggle and the timings it runs at (0.5, 1.5, 3, 6 s by default) |
+| 01 General | Turns the whole mod on or off |
+| 02 Lobby | Auto reopen in orbit, orbit-only joining, poll interval |
+| 03 Screen notices | On-screen notices for opened / closed / someone joined, with editable titles and bodies |
+| 04 Invisible join fix | Repair toggle and the retry timings (0.5, 1.5, 3, 6 s by default) |
 | 05 Debug | Verbose logging |
-| 06 Hard cut | Cut toggle, grace window for "still connecting" (12 s default), rejection message |
+| 06 Lever cut | Cut toggle, handshake window for "still connecting" (12 s default), rejection reason |
 | 07 Chat notices | Text and toggles for joining / someone joining / rejected |
-| 08 Cutscene guard | Force-close during cutscenes and endings (off by default), delay before reopening |
-| 09 Stats cleanup | Hide disconnected players from the end-of-game stats list |
+| 08 Cutscene guard | Force close during cutscenes and endings (off by default), recover delay |
+| 09 End game stats | Hide disconnected players from the end-of-game stats list |
 
 ## Known limitations
 

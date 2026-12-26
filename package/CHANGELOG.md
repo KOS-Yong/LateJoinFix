@@ -1,7 +1,8 @@
 # 0.0.2
 
-- Version bump only: identical behaviour to 0.0.1, republished for a fresh store entry.
-- No configuration keys, defaults or file paths changed; existing `cn.wesley.orbitlatejoin.cfg` keeps working.
+- Config page is now fully English: section names, option names, descriptions and the default notice / chat texts.
+- Option names changed, so an existing `cn.wesley.orbitlatejoin.cfg` is regenerated with English names and defaults; delete the old file if you want a clean one.
+- Behaviour is unchanged otherwise.
 
 # 0.0.1
 

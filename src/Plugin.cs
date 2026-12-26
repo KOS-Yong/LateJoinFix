@@ -84,56 +84,56 @@ namespace OrbitLateJoinCN
             Instance = this;
             Log = Logger;
 
-            Enabled = Config.Bind("01 总开关", "启用插件", true,
-                "关掉后插件不做任何事（等于没装）。");
-            AutoReopen = Config.Bind("02 大厅", "回到轨道自动开放大厅", true,
-                "主机回到轨道时自动把房间重新设为可加入。只对主机生效，客机装了也不影响。");
-            OrbitOnly = Config.Bind("02 大厅", "只允许在轨道阶段加入", true,
-                "开启：飞船降落、离地途中一律关闭加入，只在轨道停留时开放（推荐）。关闭：只有降落过程会短暂关闭，其余时间保持开放，风险自负。");
-            PollInterval = Config.Bind("02 大厅", "状态检查间隔（秒）", 0.5f,
-                "兜底轮询，正常状态切换由游戏事件即时触发。建议 0.3~1.0。");
+            Enabled = Config.Bind("01 General", "Enabled", true,
+                "When off, the plugin does nothing at all (same as not installed).");
+            AutoReopen = Config.Bind("02 Lobby", "Auto reopen in orbit", true,
+                "As host, automatically make the lobby joinable again when the ship is back in orbit. Host only; installing it as a client changes nothing here.");
+            OrbitOnly = Config.Bind("02 Lobby", "Orbit only", true,
+                "On: joining is closed while the ship is landing or leaving and only open while it sits in orbit (recommended). Off: only the descent window is closed, the lobby stays open the rest of the time; use at your own risk.");
+            PollInterval = Config.Bind("02 Lobby", "Poll interval (seconds)", 0.5f,
+                "Fallback polling only; normal state changes are driven by game events. 0.3-1.0 works well.");
 
-            TipOnOpen = Config.Bind("03 中文提示", "开放时提示", true, "回到轨道并开放大厅时，主机屏幕左上角弹一条提示。");
-            TipOnClose = Config.Bind("03 中文提示", "关闭时提示", false, "关闭加入时弹提示。默认关闭，避免每次下地都刷一条。");
-            TipOnJoin = Config.Bind("03 中文提示", "有人加入时提示", true, "有客机中途加入并连上后，主机屏幕弹一条提示。");
-            TipOpenHeader = Config.Bind("03 中文提示", "开放提示-标题", "中途加入");
-            TipOpenBody = Config.Bind("03 中文提示", "开放提示-正文", "飞船已回到轨道，本局现在可以中途加入。");
-            TipCloseHeader = Config.Bind("03 中文提示", "关闭提示-标题", "中途加入已关闭");
-            TipCloseBody = Config.Bind("03 中文提示", "关闭提示-正文", "飞船已离开轨道，暂时不接受中途加入。");
-            TipJoinHeader = Config.Bind("03 中文提示", "加入提示-标题", "有人中途加入");
-            TipJoinBody = Config.Bind("03 中文提示", "加入提示-正文", "有新成员接入本局，当前人数：{0}。（{0} 会被替换成实际人数）");
+            TipOnOpen = Config.Bind("03 Screen notices", "Notify on open", true, "Show a notice on the host screen when the lobby is opened in orbit.");
+            TipOnClose = Config.Bind("03 Screen notices", "Notify on close", false, "Show a notice when joining is closed. Off by default so every descent does not spam one.");
+            TipOnJoin = Config.Bind("03 Screen notices", "Notify on join", true, "Show a notice on the host screen after a late joining player finishes connecting.");
+            TipOpenHeader = Config.Bind("03 Screen notices", "Open notice title", "Late join");
+            TipOpenBody = Config.Bind("03 Screen notices", "Open notice body", "The ship is back in orbit. Late joining is available now.");
+            TipCloseHeader = Config.Bind("03 Screen notices", "Close notice title", "Late join closed");
+            TipCloseBody = Config.Bind("03 Screen notices", "Close notice body", "The ship has left orbit. Late joining is paused.");
+            TipJoinHeader = Config.Bind("03 Screen notices", "Join notice title", "Someone joined");
+            TipJoinBody = Config.Bind("03 Screen notices", "Join notice body", "A new player joined this game. Players aboard: {0}. ({0} is replaced with the current count)");
 
-            VisibilityFix = Config.Bind("04 隐身修复", "启用晚加入隐身修复", true,
-                "把晚加入玩家身上残留的“未受控/尸体占用”状态重置回正常模型，处理 MoreCompany 下中途加入看不见人、雷达名字串号一类问题。");
-            RepairDelays = Config.Bind("04 隐身修复", "修复重试时间点（秒）", "0.5,1.5,3,6",
-                "有玩家加入/回轨道后，在这些时间点各修一次（逗号分隔）。");
-            VerboseLog = Config.Bind("05 调试", "详细日志", false,
-                "输出每次状态切换与修复动作，排查时打开。");
+            VisibilityFix = Config.Bind("04 Invisible join fix", "Enable late join repair", true,
+                "Resets leftover uncontrolled / corpse-occupied state on late joining players back to a normal model, covering invisible late joiners and swapped radar names under MoreCompany.");
+            RepairDelays = Config.Bind("04 Invisible join fix", "Repair retry times (seconds)", "0.5,1.5,3,6",
+                "After a player joins or the ship returns to orbit, one repair pass runs at each of these times (comma separated).");
+            VerboseLog = Config.Bind("05 Debug", "Verbose log", false,
+                "Log every state change and repair action. Turn on while troubleshooting.");
 
-            CutOnLever = Config.Bind("06 拉闸切断", "拉闸时立刻切断联机请求", true,
-                "主机拉杆下地（以及飞船离地）的瞬间：关闭大厅、硬拒一切新连接、并断开最近刚放行但还没接入完成的客机。");
-            CutGraceSeconds = Config.Bind("06 拉闸切断", "认定为“仍在接入”的时限（秒）", 12f,
-                "只切断在这个时限内被放行、且还没变成正常玩家的客户端，已经玩了一阵的人不受影响。");
-            CutReasonText = Config.Bind("06 拉闸切断", "拒绝理由文案", "飞船正在降落，本次加入已取消。",
-                "拉闸后新连接被拒时使用的理由，会显示在客机侧。");
+            CutOnLever = Config.Bind("06 Lever cut", "Cut connections on lever pull", true,
+                "The moment the host pulls the lever (and when the ship leaves): close the lobby, hard reject every new connection, and drop clients approved recently that have not finished joining yet.");
+            CutGraceSeconds = Config.Bind("06 Lever cut", "Handshake window (seconds)", 12f,
+                "Only clients approved within this window that never became a normal player are dropped. People who have been playing are unaffected.");
+            CutReasonText = Config.Bind("06 Lever cut", "Rejection reason", "The ship is landing, this join attempt was cancelled.",
+                "Reason shown on the client side when a new connection is rejected after the lever is pulled.");
 
-            CutOnCutscene = Config.Bind("08 过场保护", "过场与结局期间强制关闭大厅", false,
-                "开启后：检测到结局/被解雇过场、下地与返航的镜头过渡、或本机玩家控制被系统接管时，立刻关闭大厅并拒绝新连接；过场结束、飞船回到轨道后自动恢复开放。");
-            CutsceneRecoverDelay = Config.Bind("08 过场保护", "过场结束后延迟恢复（秒）", 2f,
-                "过场结束后再等这么久才重新开放大厅，避免刚好卡在镜头切换或场景加载中间。");
+            ChatOnClientJoining = Config.Bind("07 Chat notices", "Notify local player when joining", true,
+                "Print a joining line in your own chat box when you click join.");
+            ChatOnSomeoneJoining = Config.Bind("07 Chat notices", "Notify host when someone joins", true,
+                "Print a line in the host's chat box when the host approves an incoming connection.");
+            ChatOnRejected = Config.Bind("07 Chat notices", "Notify local player when rejected", true,
+                "Explain in chat when your own join attempt is rejected by the host.");
+            ChatClientJoiningText = Config.Bind("07 Chat notices", "Local joining text", "Joining the host, please wait...");
+            ChatSomeoneJoiningText = Config.Bind("07 Chat notices", "Someone joining text", "A player is joining this game...");
+            ChatRejectedText = Config.Bind("07 Chat notices", "Rejected text", "Join failed");
 
-            CleanStats = Config.Bind("09 结算页清理", "结算页隐藏已掉线/退出的玩家", true,
-                "原版结算页会把中途掉线的玩家名字留在名单里，只挂一个「缺失」图标。开启后这些人整行清掉（掉线后又连回来并正常受控的不受影响）。");
+            CutOnCutscene = Config.Bind("08 Cutscene guard", "Force close during cutscenes and ending", false,
+                "When on: the lobby is closed and new connections are rejected while an ending / dismissal cutscene, a descent or return camera transition, or a system takeover of the local player is detected; it reopens once the cutscene ends and the ship is back in orbit.");
+            CutsceneRecoverDelay = Config.Bind("08 Cutscene guard", "Recover delay after cutscene (seconds)", 2f,
+                "Wait this long after a cutscene ends before reopening, so it does not fire in the middle of a camera switch or scene load.");
 
-            ChatOnClientJoining = Config.Bind("07 聊天框提示", "本机加入时提示", true,
-                "自己点加入时，在自己的聊天框打一条“正在加入”。");
-            ChatOnSomeoneJoining = Config.Bind("07 聊天框提示", "主机侧“有人正在加入”提示", true,
-                "主机放行一条连接时，在主机聊天框打一条提示。");
-            ChatOnRejected = Config.Bind("07 聊天框提示", "本机被拒时提示", true,
-                "自己加入被主机拒绝时，在聊天框说明原因。");
-            ChatClientJoiningText = Config.Bind("07 聊天框提示", "本机加入文案", "正在加入主机，请稍候……");
-            ChatSomeoneJoiningText = Config.Bind("07 聊天框提示", "有人加入文案", "有玩家正在加入本局……");
-            ChatRejectedText = Config.Bind("07 聊天框提示", "被拒文案", "加入失败");
+            CleanStats = Config.Bind("09 End game stats", "Hide disconnected players in end game stats", true,
+                "The vanilla end game screen keeps players who disconnected mid-game in the list with only a missing icon. When on, those rows are removed entirely (someone who dropped and rejoined as a normal player is not affected).");
 
             try
             {
