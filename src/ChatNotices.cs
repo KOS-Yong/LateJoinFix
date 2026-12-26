@@ -11,7 +11,7 @@ namespace OrbitLateJoinCN
             if (!Plugin.Enabled.Value) return;
             if (!Plugin.ChatOnClientJoining.Value) return;
 
-            Plugin.Chat(Plugin.ChatClientJoiningText.Value);
+            Plugin.Chat(Plugin.ChatLocalJoining);
         }
     }
 
@@ -29,8 +29,8 @@ namespace OrbitLateJoinCN
             if (net != null) reason = net.disconnectionReasonMessage;
 
             string text = string.IsNullOrEmpty(reason)
-                ? Plugin.ChatRejectedText.Value
-                : Plugin.ChatRejectedText.Value + ": " + reason;
+                ? Plugin.ChatRejected
+                : Plugin.ChatRejected + (Plugin.Chinese ? "：" : ": ") + reason;
 
             Plugin.Chat(text);
             if (Plugin.VerboseLog.Value) Plugin.Log.LogInfo("Local join rejected: " + reason);

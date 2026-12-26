@@ -4,7 +4,7 @@
 
 > This is a third-party fix built around **anormaltwig**'s [LateCompany](https://thunderstore.io/c/lethal-company/p/anormaltwig/LateCompany/) (v1.0.18, marked deprecated on Thunderstore). It is not affiliated with, endorsed by, or an official continuation of that project.
 
-A community fix that re-implements orbit-only late joining for Lethal Company V81: the lobby reopens only while the ship is in orbit, connections are cut the instant the host pulls the lever, chat notices tell everyone what is happening, and invisible late joins are repaired. Not yet battle-tested in large lobbies.
+A community fix that re-implements orbit-only late joining for Lethal Company V81: the lobby stays joinable while the ship sits in orbit before the first descent, connections are cut the instant the host pulls the lever and the lobby is not reopened for the rest of that run, chat notices tell everyone what is happening, and invisible late joins are repaired. Not yet battle-tested in large lobbies.
 
 ## Why this exists
 
@@ -33,14 +33,17 @@ Without LateCompany: the core features here (orbit-only lobby, hard cut on lever
 
 | Feature | What it does |
 | --- | --- |
-| Orbit-only lobby | Reopens the Steam lobby automatically when the ship returns to orbit |
+| Orbit-only lobby | Keeps the lobby joinable while the ship sits in orbit before the first descent |
+| Stays closed after the lever | Once the lever has been pulled, the lobby is never reopened for the rest of the run — late joiners can no longer land on a black loading screen after a descent |
 | In-orbit only | Closes the lobby the moment the lever is pulled or the ship leaves; no joins while landed |
 | Hard cut on lever | Closes the lobby, trips the approval gate and disconnects clients that are still mid-handshake; players already in the round are untouched |
 | Auto full/space handling | Closes when the lobby is full, reopens when someone leaves and the ship is in orbit |
 | Chat notices | "Joining", "someone is joining" and "join rejected", each toggleable |
+| English / Chinese text | Screen notices, chat notices and the rejection reason follow the `Language` option (`en` / `cn`); log lines stay English |
 | Invisible late-join repair | Resets controlled flag, parent, controller, animation parameters and player model — fixes invisible late joiners and missing radar names under MoreCompany |
 | Cutscene guard (opt-in, off by default) | Detects the ending/dismissal cutscene, descent and return transitions, or the local player losing control, and keeps the lobby shut until it is over |
 | End-of-game stats cleanup | Players who disconnected or quit are removed from the stats list instead of lingering with a "missing" icon |
+| Departed rows in the spectate list | The avatar rows at the bottom left of the screen are the vanilla spectate list; the row of someone who left is rebuilt away instead of hanging on the screen and on the stats page |
 
 ## Installation
 
@@ -62,17 +65,20 @@ Uninstall: remove `BepInEx/plugins/LateJoinFix/`. The config file can stay or be
 
 The whole config page is English, group names included. Groups are ordered 01-09.
 
+Player-visible text follows `Language` (`en` / `cn`). Every text field in groups 03, 06 and 07 is an optional override: leave it empty and the mod uses the built-in text of the selected language.
+
 | Group | Contents |
 | --- | --- |
-| 01 General | Turns the whole mod on or off |
-| 02 Lobby | Auto reopen in orbit, orbit-only joining, poll interval |
-| 03 Screen notices | On-screen notices for opened / closed / someone joined, with editable titles and bodies |
+| 01 General | Turns the whole mod on or off, and the text language (`en` / `cn`) |
+| 02 Lobby | Auto reopen in orbit, orbit-only joining, stay closed after the lever pull (on by default), poll interval |
+| 03 Screen notices | On-screen notices for opened / closed / someone joined, with optional title and body overrides |
 | 04 Invisible join fix | Repair toggle and the retry timings (0.5, 1.5, 3, 6 s by default) |
-| 05 Debug | Verbose logging |
-| 06 Lever cut | Cut toggle, handshake window for "still connecting" (12 s default), rejection reason |
-| 07 Chat notices | Text and toggles for joining / someone joining / rejected |
+| 05 Debug | Verbose logging, mute the repeated vanilla voice-slot log lines |
+| 06 Lever cut | Cut toggle, in-flight drop (off by default), handshake window for "still connecting" (12 s default), rejection reason |
+| 07 Chat notices | Text, color (`Notice color`, `#FFFF00` by default) and toggles for joining / someone joining / rejected |
 | 08 Cutscene guard | Force close during cutscenes and endings (off by default), recover delay |
 | 09 End game stats | Hide disconnected players from the end-of-game stats list |
+| 10 Player list | Hide disconnected players from the in-game player list, and departed rows from the spectate list (both on by default) |
 
 ## Known limitations
 

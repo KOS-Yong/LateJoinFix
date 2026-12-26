@@ -39,7 +39,7 @@ namespace OrbitLateJoinCN
                 if (Plugin.Blocked)
                 {
                     response.Approved = false;
-                    response.Reason = Plugin.CutReasonText.Value;
+                    response.Reason = Plugin.CutReason;
                     Plugin.Log.LogInfo("Rejected a connection during the hard cut, client id=" + request.ClientNetworkId + ".");
                     return;
                 }
@@ -47,6 +47,15 @@ namespace OrbitLateJoinCN
                 if (!Plugin.Joinable) return;
                 if (string.IsNullOrEmpty(response.Reason)) return;
                 if (response.Reason.IndexOf("Game has already started", StringComparison.OrdinalIgnoreCase) < 0) return;
+
+                // 刚拉完闸、飞船还在轨道上等动画：这段窗口一律拒绝，否则客机正好卡在大气层加载
+                if (Plugin.DepartureHoldActive)
+                {
+                    response.Approved = false;
+                    response.Reason = Plugin.CutReason;
+                    Plugin.Log.LogInfo("Rejected a connection in the lever window, client id=" + request.ClientNetworkId + ".");
+                    return;
+                }
 
                 response.Reason = string.Empty;
                 response.Approved = true;
@@ -62,8 +71,39 @@ namespace OrbitLateJoinCN
             bool midRun = net != null && net.gameHasStarted;
             if (midRun && Plugin.ChatOnSomeoneJoining.Value)
             {
-                Plugin.Chat(Plugin.ChatSomeoneJoiningText.Value);
+                Plugin.Chat(Plugin.ChatSomeoneJoining);
             }
+        }
+    }
+
+    /// <summary>
+    /// 拉闸那一刻就拦：原版拉杆动画结束后才调用 StartOfRound.StartGame（约 1 秒后），
+    /// 这中间飞船还判为“在轨道”，靠 StartGame 才关房会漏掉这段时间进来的请求，
+    /// 客机就会在大气层加载页卡住。这里在拉杆动作本身就把门关上。
+    /// </summary>
+    [HarmonyPatch(typeof(StartMatchLever), "PullLever")]
+    internal static class Patch_CutOnLeverPull
+    {
+        private static void Prefix()
+        {
+            if (!Plugin.Enabled.Value) return;
+
+            var manager = NetworkManager.Singleton;
+            if (manager == null || !manager.IsHost) return;
+
+            var round = StartOfRound.Instance;
+            if (round == null) return;
+
+            Plugin.HoldDeparture();
+
+            if (!Plugin.CutOnLever.Value || !Plugin.OrbitOnly.Value)
+            {
+                Plugin.SetJoinable(false, false);
+                return;
+            }
+
+            Plugin.LockAfterLever(round);
+            Plugin.HardCut("lever pulled");
         }
     }
 
@@ -75,8 +115,11 @@ namespace OrbitLateJoinCN
         {
             if (!Plugin.Enabled.Value) return;
 
+            Plugin.HoldDeparture();
+
             if (Plugin.CutOnLever.Value && Plugin.OrbitOnly.Value)
             {
+                Plugin.LockAfterLever(StartOfRound.Instance);
                 Plugin.HardCut("lever pulled");
                 return;
             }
@@ -93,8 +136,11 @@ namespace OrbitLateJoinCN
         {
             if (!Plugin.Enabled.Value) return;
 
+            Plugin.HoldDeparture();
+
             if (Plugin.CutOnLever.Value && Plugin.OrbitOnly.Value)
             {
+                Plugin.LockAfterLever(StartOfRound.Instance);
                 Plugin.HardCut("ship leaving");
                 return;
             }
@@ -112,6 +158,9 @@ namespace OrbitLateJoinCN
             if (!Plugin.Enabled.Value) return;
             var round = StartOfRound.Instance;
             if (round == null) return;
+
+            // 已经回到轨道，拉闸时的短锁定可以解除了
+            Plugin.ClearDepartureHold();
 
             // CanOpenNow 已经包含自动开放开关、满员、轨道判定与过场保护
             if (Plugin.CanOpenNow(round))
@@ -144,6 +193,12 @@ namespace OrbitLateJoinCN
             {
                 VisibilityFix.RepairOne(playerObjectNumber, "player left, body reset");
             }
+
+            // 原版这里只对某些调用路径清玩家列表，补一刀兜底
+            Plugin.HidePlayerListSlot(playerObjectNumber);
+
+            // 左下角头像行（观战列表）：原版只在本地玩家已死时重建，这里主动重建一次
+            Plugin.RefreshSpectateBoxes("player left");
         }
     }
 
@@ -160,17 +215,20 @@ namespace OrbitLateJoinCN
             if (Plugin.TipOnJoin.Value)
             {
                 int count = round.connectedPlayersAmount + 1;
+                string template = Plugin.TextOr(Plugin.TipJoinBody.Value,
+                    "A new player joined this game. Players aboard: {0}.",
+                    "有新玩家加入本局，当前在船人数：{0}。");
                 string body;
                 try
                 {
-                    body = string.Format(Plugin.TipJoinBody.Value, count);
+                    body = string.Format(template, count);
                 }
                 catch (FormatException)
                 {
-                    body = Plugin.TipJoinBody.Value;
+                    body = template;
                 }
 
-                Plugin.ShowTip(Plugin.TipJoinHeader.Value, body);
+                Plugin.ShowTip(Plugin.TextOr(Plugin.TipJoinHeader.Value, "Someone joined", "有人加入"), body);
             }
 
             if (Plugin.IsFull(round))
